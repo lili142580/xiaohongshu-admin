@@ -1,0 +1,16 @@
+{
+  "name": "xhs-local-console",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"pnpm dev:api\" \"pnpm --filter @xhs-console/web dev\"",
+    "dev:api": "cd apps/api && py -3.12 -m uvicorn main:app --host 127.0.0.1 --port 8002 --reload",
+    "setup": "pnpm install && py -3.12 -m pip install -r apps/api/requirements.txt",
+    "check:skill": "cd apps/api && py -3.12 -c \"from core.config import discover_skill_dir; skill_dir = discover_skill_dir(); print('XHS_SKILL_DIR=', skill_dir); print('cli.py=', skill_dir / 'scripts' / 'cli.py'); print('exists=', (skill_dir / 'scripts' / 'cli.py').exists())\"",
+    "build": "pnpm --filter @xhs-console/web build",
+    "preview": "pnpm --filter @xhs-console/web preview"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "packageManager": "pnpm@10.33.2"
+}
